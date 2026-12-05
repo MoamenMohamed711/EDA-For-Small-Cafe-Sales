@@ -31,8 +31,6 @@ import pandas as pd
 import matplotlib.pyplot as plt
 ````
 
-We keep the original data in `raw` and do all the cleaning on a copy called `df`.
-This lets us compare *before* and *after* at any time.
 
 ````python
 df = pd.read_csv("/content/dirty_cafe.csv")
@@ -528,7 +526,7 @@ df.to_csv("clean_cafe.csv", index=False)
 | 5 | What is the share of each payment method? | Pie chart |
 | 6 | How does revenue compare between In-store and Takeaway? | Bar chart |
 
-#### Which items are sold the most (total quantity)?
+## 1- Which items are sold the most (total quantity)?
 
 ````python
 df.columns
@@ -579,7 +577,7 @@ plt.show()
 
 ![Chart 1](chart1.png)
 
-#### Which items generate the most revenue?
+## 2- Which items generate the most revenue?
 
 ````python
 df.columns
@@ -630,7 +628,7 @@ plt.show()
 
 ![Chart 2](chart2.png)
 
-#### How does total revenue change from month to month?
+## 3- How does total revenue change from month to month?
 
 ````python
 Month = df["Month"].sort_values(ascending=False)
@@ -672,7 +670,7 @@ plt.show()
 
 ![Chart 3](chart3.png)
 
-#### Which day of the week has the most transactions?
+## 4- Which day of the week has the most transactions?
 
 ````python
 df.columns
@@ -723,7 +721,7 @@ plt.show()
 
 ![Chart 4](chart4.png)
 
-#### What is the share of each payment method?
+## 5- What is the share of each payment method?
 
 ````python
 payment_method_share = df["Payment Method"].value_counts()
@@ -759,7 +757,7 @@ plt.show()
 
 ![Chart 5](chart5.png)
 
-#### How does revenue compare between In-store and Takeaway?
+## 6- How does revenue compare between In-store and Takeaway?
 
 ````python
 df[df['Location'].isin(['In-store','Takeaway'])]
